@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Mobile shell safeguards: no horizontal scroll, edge-to-edge fill */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* GIF-style QR frame cycling: 4 frames, one visible at a time */
+.qr-frame {
+  opacity: 0;
+  animation: qr-frame-cycle var(--qr-loop, 1.6s) steps(1, end) infinite;
+}
+.qr-frame-0 { animation-delay: calc(var(--qr-loop, 1.6s) * -1); }
+.qr-frame-1 { animation-delay: calc(var(--qr-loop, 1.6s) * -0.75); }
+.qr-frame-2 { animation-delay: calc(var(--qr-loop, 1.6s) * -0.5); }
+.qr-frame-3 { animation-delay: calc(var(--qr-loop, 1.6s) * -0.25); }
+
+@keyframes qr-frame-cycle {
+  0%   { opacity: 1; }
+  25%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Respect reduced-motion: freeze on the first frame */
+@media (prefers-reduced-motion: reduce) {
+  .qr-frame { animation: none; }
+  .qr-frame-0 { opacity: 1; }
+}
